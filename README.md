@@ -36,6 +36,10 @@
   <img src="docs/lighting.png" alt="The same model in the Daylight, Sunset, Neon and Softbox environments" width="800">
 </p>
 
+<p align="center">
+  <img src="docs/welcome.png" alt="Lumen's welcome screen in the Liquid Glass design" width="700">
+</p>
+
 > The app's interface is in German.
 
 ## Supported formats
@@ -90,7 +94,7 @@ If the app is somewhere else, replace `/Applications/Lumen.app` with its path.
 You need Xcode 26 or later (macOS 26 SDK). No Xcode project is needed: the script calls `swiftc` directly.
 
 ```bash
-git clone https://github.com/<your-name>/lumen.git
+git clone https://github.com/triomni/lumen.git
 cd lumen
 ./build.sh
 ```

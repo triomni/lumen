@@ -1,0 +1,13 @@
+# Build-Ausgabe (App, DMG, Icon-Zwischenstände)
+build/
+
+# macOS
+.DS_Store
+._*
+
+# Xcode / Swift
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/

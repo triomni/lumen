@@ -60,11 +60,27 @@
 
 1. Lade die aktuelle `Lumen.dmg` unter [Releases](../../releases) herunter.
 2. Öffne die DMG und ziehe **Lumen** in den Ordner **Programme**.
-3. Die App ist nicht notarisiert. Beim ersten Start daher **Rechtsklick → Öffnen** wählen, oder einmalig im Terminal ausführen:
+3. Die App ist nicht notarisiert. Beim ersten Start daher **Rechtsklick → Öffnen** wählen.
+
+### Falls macOS die App blockiert
+
+Meldet macOS, dass Lumen „beschädigt“ ist oder nicht geöffnet werden kann, helfen zwei Befehle im Terminal:
+
+1. **Ad-hoc-Signatur hinzufügen:**
 
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Lumen.app
+   codesign --force --deep --sign - /Applications/Lumen.app
    ```
+
+   Das Minuszeichen nach `--sign` steht für eine kostenlose, lokale Signatur ohne Entwicklerzertifikat.
+
+2. **Quarantäne-Flag entfernen (falls nötig):**
+
+   ```bash
+   xattr -cr /Applications/Lumen.app
+   ```
+
+Liegt die App woanders, ersetze `/Applications/Lumen.app` durch den passenden Pfad.
 
 **Voraussetzung:** macOS 26 (Tahoe) oder neuer, Apple Silicon oder Intel.
 
@@ -126,3 +142,13 @@ Optionen: `--env` (`studio`, `softbox`, `daylight`, `sunset`, `neon`, `overcast`
 - **Animation:** skinning and node animation.
 
 Download the DMG from [Releases](../../releases), or build it yourself with `./build.sh` (requires Xcode 26). The UI is in German.
+
+If macOS refuses to open the app, re-sign it ad hoc and clear the quarantine flag:
+
+```bash
+codesign --force --deep --sign - /Applications/Lumen.app
+```
+
+```bash
+xattr -cr /Applications/Lumen.app
+```
